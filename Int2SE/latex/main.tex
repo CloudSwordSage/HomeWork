@@ -1,0 +1,356 @@
+% !TEX program = xelatex
+% ============================================================
+%  重庆邮电大学《软件工程导论》期末论文 LaTeX 模板
+%  由课程 Word 模板转换而来，使用 XeLaTeX 编译
+%
+%  编译：xelatex main.tex  （连续编译两次以生成目录）
+%  或：  latexmk -xelatex main.tex
+% ============================================================
+\documentclass[UTF8,a4paper,zihao=5,fontset=windows]{ctexart}
+
+% ---------- 页面设置（对应 Word：上 2.54cm，下 1.5cm，左 2.5cm，右 2cm） ----------
+\usepackage[
+  a4paper,
+  top=2.54cm,
+  bottom=1.5cm,
+  left=2.5cm,
+  right=2cm,
+  headheight=15mm,
+  footskip=17.5mm
+]{geometry}
+
+% ---------- 字体 ----------
+% 正文：仿宋五号；标题：宋体；图表题注：楷体小五
+\setmainfont{Times New Roman}
+\setCJKmainfont[AutoFakeBold=2.5]{FangSong}
+% 宋体/黑体/楷体缺少原生粗体，启用伪粗以匹配 Word 中的加粗效果
+\setCJKfamilyfont{zhsong}[AutoFakeBold=2.5]{SimSun}
+\setCJKfamilyfont{zhhei}[AutoFakeBold=2.5]{SimHei}
+\setCJKfamilyfont{zhkai}[AutoFakeBold=2.5]{KaiTi}
+
+% ---------- 行距：1.5 倍 ----------
+\linespread{1.5}
+
+% ---------- 通用宏包 ----------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+% ---------- 标题格式 ----------
+% 一级：宋体四号加粗；二级：宋体小四加粗；三级：宋体五号加粗
+\titleformat{\section}
+  {\songti\bfseries\zihao{4}}{\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\songti\bfseries\zihao{-4}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\songti\bfseries\zihao{5}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{12pt}
+\titlespacing*{\subsection}{0pt}{12pt}{12pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{6pt}
+
+% ---------- 目录格式 ----------
+\setcounter{tocdepth}{2}   % 需要三级标题时改为 3
+\renewcommand{\contentsname}{目\quad 录}
+\renewcommand{\cfttoctitlefont}{\hfill\songti\bfseries\fontsize{20pt}{30pt}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{18pt}
+\renewcommand{\cftsecfont}{\songti\zihao{-4}}
+\renewcommand{\cftsecpagefont}{\songti\zihao{-4}}
+\renewcommand{\cftsubsecfont}{\songti\zihao{-4}}
+\renewcommand{\cftsubsecpagefont}{\songti\zihao{-4}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{2em}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\songti\zihao{-5}\thepage}
+
+% ---------- 图表题注：楷体小五 ----------
+\DeclareCaptionFont{capfont}{\kaishu\zihao{-5}}
+\captionsetup{font=capfont,labelsep=quad,justification=centering,skip=6pt}
+
+% ---------- 正文引用上标 ----------
+\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}
+
+% ---------- 写作提示：楷体小五，不缩进 ----------
+\newenvironment{tip}{%
+  \par\vspace{2pt}\noindent\kaishu\zihao{-5}\ignorespaces
+}{\par\vspace{2pt}}
+
+% ---------- 复选框（封面与 AI 使用说明） ----------
+\newcommand{\checkbox}{%
+  \tikz[baseline=1pt]{\draw[line width=0.5pt] (0,0) rectangle (8.5pt,8.5pt);}}
+\newcommand{\checkedbox}{%
+  \tikz[baseline=1pt]{%
+    \draw[line width=0.5pt] (0,0) rectangle (8.5pt,8.5pt);
+    \draw[line width=0.8pt,line cap=round] (1.3pt,4.2pt) -- (3.3pt,1.7pt) -- (7.2pt,7.4pt);}}
+
+% ============================================================
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+\thispagestyle{empty}
+
+% 校徽水印（仅封面，位于页眉左上，与 Word 模板一致）
+% 图片左上角在页面外 (-207.3pt, -262.7pt)，尺寸 630pt × 514pt
+\AddToShipoutPictureBG*{%
+  \AtPageUpperLeft{%
+    \setlength{\unitlength}{1pt}%
+    \begin{picture}(0,0)
+      \put(-207.3,-251.3){\includegraphics[width=630pt]{images/cqupt-watermark.png}}
+    \end{picture}}}
+
+% 按 Word 原版 PDF 的排版坐标逐项定位（单位 pt，原点为纸张左上角，y 向下）
+\AddToShipoutPictureFG*{%
+  \AtPageUpperLeft{%
+    \setlength{\unitlength}{1pt}%
+    \begin{picture}(0,0)
+
+      % 评分栏
+      \put(111.02,-85.0){\makebox[0pt][l]{\songti\bfseries\fontsize{14pt}{16pt}\selectfont
+        成\hspace{8.9pt}绩：}}
+      \put(111.02,-129.0){\makebox[0pt][l]{\songti\bfseries\fontsize{14pt}{16pt}\selectfont
+        教师签名：}}
+
+      % 校名（基线为图片底边）
+      \put(155.3,-241.3){\makebox[0pt][l]{\includegraphics[width=320pt]{images/cqupt-name-transparent.png}}}
+
+      % 论文类型
+      \put(190.25,-286.2){\makebox[0pt][l]{\heiti\bfseries\fontsize{36pt}{36pt}\selectfont
+        软\hspace{2pt}件\hspace{2pt}工\hspace{2pt}程\hspace{2pt}导\hspace{2pt}论}}
+      \put(228.41,-333.0){\makebox[0pt][l]{\heiti\bfseries\fontsize{36pt}{36pt}\selectfont
+        期\hspace{2pt}末\hspace{2pt}论\hspace{2pt}文}}
+
+      % 封面信息表（[t]：第一行基线对齐）
+      \put(163.7,-473.3){\makebox[0pt][l]{\heiti\fontsize{12pt}{14.4pt}\selectfont
+        \begin{tabular}[t]{@{}b{77.15pt}@{\hspace*{-10.65pt}}>{\centering\arraybackslash}b{215.85pt}@{}}
+          \rule[-2.2pt]{0pt}{36.34pt}学年学期： & \hspace*{12.8pt}\mbox{2026-2027}\hspace{-0.06em}学年\checkbox 春\checkedbox 秋学期 \\ \cline{2-2}
+          \rule[-2.2pt]{0pt}{36.34pt}课程名称： & \hspace*{12.8pt}软件工程导论 \\ \cline{2-2}
+          \rule[-2.2pt]{0pt}{36.34pt}学生学院： & \\ \cline{2-2}
+          \rule[-2.2pt]{0pt}{36.34pt}专业班级： & \\ \cline{2-2}
+          \rule[-2.2pt]{0pt}{36.34pt}学生学号： & \\ \cline{2-2}
+          \rule[-2.2pt]{0pt}{36.34pt}学生姓名： & \\ \cline{2-2}
+          \rule[-2.2pt]{0pt}{36.34pt}课程老师： & \\ \cline{2-2}
+        \end{tabular}}}
+
+      % 落款
+      \put(225.29,-773.4){\makebox[0pt][l]{\heiti\bfseries\fontsize{16pt}{20pt}\selectfont
+        重庆邮电大学教务处制}}
+
+    \end{picture}}}
+\null
+\end{titlepage}
+
+% ==================== 目录 ====================
+\thispagestyle{empty}
+\tableofcontents
+\newpage
+
+% ==================== 正文 ====================
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+% ---------- 题目 ----------
+\begin{center}
+  {\songti\bfseries\zihao{-2} 【在此填写论文题目】\par}
+\end{center}
+
+\vspace{12pt}
+
+% ---------- 摘要 ----------
+{\kaishu\zihao{5}
+\noindent\textbf{摘\quad 要}\quad
+【摘要建议约 200--300 字。概括研究背景、核心问题、采用的案例/资料或分析方法、主要发现及结论。摘要应独立成篇，不宜堆砌背景，不宜出现未经解释的缩略语。】\par}
+
+\vspace{6pt}
+
+% ---------- 关键词 ----------
+{\kaishu\zihao{5}
+\noindent\textbf{关键词}\quad
+关键词1，关键词2，关键词3（选取对文章内容有重要凸显作用的词语，数量为 3--5 个）\par}
+
+\vspace{12pt}
+
+% ---------- 正文写作提示（定稿前删除本节） ----------
+\begin{tip}
+正文不少于 3000 字。以下结构为通用参考，不要求机械套用；请根据所选主题自拟标题、调整章节。请在写作论文时删除每个章节内的说明文字。全文应围绕明确的问题展开，结合课程概念、具体案例/任务情境和可靠资料进行分析。
+\end{tip}
+
+% ==================== 1 引言 ====================
+\section{引言}
+
+\begin{tip}
+说明研究背景、现实问题和选题缘由；明确论文要回答的核心问题、分析范围与文章结构。避免只写宏观背景或简单罗列 AI 发展现状。
+\end{tip}
+
+【在此撰写正文。建议从一个具体场景、岗位任务、工具使用经历或公开案例切入。】
+
+\subsection{自定义二级标题}
+
+\subsubsection{自定义三级标题}
+
+本处为正文示例（字体字号：仿宋体五号，正文行距为 1.5 倍）。
+
+正文中，请注意变量、函数、矩阵等的正斜体的使用。定义、定理、公式、推论、算法等须从数字 1 开始顺序编号。
+
+正文中，图表须注明中文图题和表题（字号为小五号楷体），且在文中应明确提及或引用（例：如图 \ref{fig:example1} 所示，如表 \ref{tab:example} 所列）。图、表均居中，其中图的编号和图题应置于图下方的居中位置，表的编号和表题置于表上方的居中位置，表格采用三线表，必要时可添加辅助线。
+
+图形采用绘图软件绘制，黑白绘图，字号为小五号楷体。请确保图表中文字清晰。
+
+这是一个引用示例\upcite{yabaku2024}。
+
+% ---------- 表示例 ----------
+\begin{table}[H]
+  \centering
+  \caption{示例表}
+  \label{tab:example}
+  \begin{tabular}{cc}
+    \toprule
+    选民比例（\%） & 选民偏好 \\
+    \midrule
+    1  & Bush$>$Gore$>$Nader \\
+    10 & Gore$>$Nader$>$Bush \\
+    20 & Gore$>$Bush$>$Nader \\
+    30 & Nader$>$Gore$>$Bush \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---------- 图示例 ----------
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=6.7cm]{images/example-figure-1.png}
+  \caption{示例图1}
+  \label{fig:example1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=7cm]{images/example-figure-2.png}
+  \caption{示例图2}
+  \label{fig:example2}
+\end{figure}
+
+% ==================== 2 核心概念与分析基础 ====================
+\section{核心概念与分析基础}
+
+\begin{tip}
+界定论文中需要使用的关键概念，并选择与课程相关的理论或分析视角，例如软件工程三要素、软件生命周期、软件质量、软件项目管理、可信软件、工程伦理等。概念解释应服务于后续分析，不宜写成教材内容摘抄。
+\end{tip}
+
+【在此撰写正文，可根据需要设置 2.1、2.2 等二级标题。】
+
+% ==================== 3 案例、岗位任务或问题情境描述 ====================
+\section{案例、岗位任务或问题情境描述}
+
+\begin{tip}
+交代研究对象、参与角色、系统/工具、任务流程及资料来源。可以使用个人观察、课程练习、公开案例、招聘信息、行业报告或明确标注的假设情境；如为假设情境，应明确说明，不得将设想写成真实经历。
+\end{tip}
+
+【在此撰写正文。涉及数据、事实、观点或案例时，应在相应位置标注文献来源。】
+
+% ==================== 4 软件工程视角下的分析与讨论 ====================
+\section{软件工程视角下的分析与讨论}
+
+\begin{tip}
+这是论文的核心部分。围绕题目提出的问题展开分析，说明影响机制、不同主体的利益与责任、潜在收益和风险，并运用课程知识解释原因。应有证据、有比较、有推理，避免只表达态度。
+\end{tip}
+
+\subsection{【根据论文主题拟定二级标题】}
+
+【在此展开具体分析。】
+
+\subsection{【根据论文主题拟定二级标题】}
+
+【在此展开进一步分析，可进行不同方案、不同角色或不同风险之间的比较。】
+
+% ==================== 5 改进建议、设计方案或治理措施 ====================
+\section{改进建议、设计方案或治理措施}
+
+\begin{tip}
+提出与前文分析相对应、可执行且有依据的建议。可从技术设计、开发流程、测试与质量保证、项目管理、组织制度、人工监督和责任机制等角度展开。避免提出“加强管理”“提高意识”等缺乏具体措施的口号。
+\end{tip}
+
+\subsection{【根据论文主题拟定二级标题】}
+
+【在此说明建议的目标、具体措施、实施条件及可能局限。】
+
+% ==================== 6 结论与个人思考 ====================
+\section{结论与个人思考}
+
+\begin{tip}
+简要回答引言提出的核心问题，总结主要认识，说明分析的局限，并结合课程学习谈个人理解。结论应来自前文论证，不宜引入未讨论的新论点。
+\end{tip}
+
+【在此撰写结论。】
+
+% ==================== 生成式人工智能辅助使用说明 ====================
+\section*{生成式人工智能辅助使用说明}
+\addcontentsline{toc}{section}{生成式人工智能辅助使用说明}
+
+\begin{tip}
+本说明用于简要披露论文写作中 AI 工具的使用情况；与单独提交的 LLM 辅助写作过程性文档相互补充，不替代过程性文档。
+\end{tip}
+
+本论文：\checkbox 未使用生成式人工智能工具；\checkbox 使用了生成式人工智能工具。使用工具及版本：【填写】；主要用途（可多选）：\checkbox 选题构思\quad \checkbox 资料检索辅助\quad \checkbox 提纲讨论\quad \checkbox 概念解释\quad \checkbox 语言润色\quad \checkbox 其他：【填写】。本人已对相关事实、数据和参考文献进行核查，并对论文最终内容及观点负责。详细交互记录另附过程性文档。
+
+% ==================== 参考文献 ====================
+\addcontentsline{toc}{section}{参考文献}
+
+\begingroup
+\songti\zihao{5}
+\begin{thebibliography}{99}
+
+\bibitem{yabaku2024}
+YABAKU M, POMBO N, OUHBI S. Exploring the potential use of generative AI in software engineering education[C]//Proceedings of the 2024 IEEE 18th International Conference on Application of Information and Communication Technologies (AICT). 2024: 1-7.
+
+% 以下为 GB/T 7714—2025 常见文献类型的著录格式示例，按需取消注释并替换为实际文献。
+%
+% \bibitem{journal}
+% 著者. 题目[J]. 刊名, 出版年, 卷号(期号): 起止页码.
+%
+% \bibitem{book}
+% 著者. 书名[M]. 译者, 译. 出版地: 出版者, 出版年: 起止页码.
+%
+% \bibitem{conference}
+% 著者. 析出文献题名[C]//会议论文集. 出版地: 出版者, 出版年: 起止页码.
+%
+% \bibitem{thesis}
+% 著者. 题名[D]. 所在城市: 学位授予单位, 出版年.
+%
+% \bibitem{report}
+% 著者. 题名: 报告号[R]. 出版地: 出版者, 出版年.
+%
+% \bibitem{standard}
+% 标准名称: 标准编号[S]. 出版地: 出版者, 出版年.
+%
+% \bibitem{newspaper}
+% 著者. 题名[N]. 报纸名, 出版日期(版次).
+%
+% \bibitem{electronic}
+% 著者. 题名[EB/OL]. (更新日期)[引用日期]. 获取和访问路径.
+%
+% \bibitem{patent}
+% 专利所有者. 专利题名: 专利国别, 专利号[P]. 公告日期.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

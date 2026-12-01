@@ -78,11 +78,38 @@ class BinaryTree {
         delete root;
     }
 
+    auto copyTree(const Node * src) -> Node * {
+        if (src == nullptr) {
+            return nullptr;
+        }
+        Node * node = createNode(src->val);
+        node->left = copyTree(src->left);
+        node->right = copyTree(src->right);
+        return node;
+    }
+
     public:
     BinaryTree() {
     }
 
+    BinaryTree(const BinaryTree & o) : root(copyTree(o.root)) {
+    }
+
+    auto operator=(const BinaryTree & o) -> BinaryTree & {
+        if (this != &o) {
+            BinaryTree tmp(o);
+            std::swap(this->root, tmp.root);
+        }
+        return *this;
+    }
+
+    auto destroyTree() {
+        destroyTree(this->root);
+        this->root = nullptr;
+    }
+
     auto buildTree(std::istream & in) {
+        this->destroyTree();
         this->root = createTree(in);
     }
 
@@ -122,10 +149,6 @@ class BinaryTree {
         std::cout << std::endl;
     }
 
-    auto destroyTree() {
-        destroyTree(this->root);
-    }
-
     ~BinaryTree() {
         this->destroyTree();
     }
@@ -136,6 +159,7 @@ int main() {
     std::cout << "构建二叉树: \n";
     std::istringstream in("ABD#G##E##CF###");
     tree.buildTree(in);
+    // tree.buildTree(std::cin);
     std::cout << "\n=== 遍历测试 ===\n";
     std::cout << "前序遍历: ";
     tree.preOrderTraversal();
